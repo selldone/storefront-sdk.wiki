@@ -8,22 +8,21 @@ By leveraging the capabilities of the Selldone Storefront SDK, you're choosing a
 
 ### Setup
 
-` 
-StorefrontSDK.Setup(); // Set up the Shop SDK.`
+```
+StorefrontSDK.Setup(); // Set up the Shop SDK.
+```
 
 
 ### Fetsh products
-Fetch list of products.
+Fetch the list of products.
 
-`
+```
       window.$storefront.products
         .optimize(600)
         .fetchProducts(dir, more ? this.products.length : 0, limit, {
           categories_count: categories_count,
-
           with_parent: with_parent,
           with_page: true, // Only return page if with_parent be true! It return linked custom page of current category (parent).
-
           sort: sort,
           available: available,
           search: search,
@@ -56,4 +55,5 @@ Fetch list of products.
 
           this.busy_fetch = false;
           // always executed
-        });`
+        });
+```
