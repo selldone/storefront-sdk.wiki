@@ -13,7 +13,7 @@ StorefrontSDK.Setup(); // Set up the Shop SDK.`
 
 
 ### Fetsh products
-
+Fetch list of products.
 
 `
     
