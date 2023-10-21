@@ -8,13 +8,13 @@ By leveraging the capabilities of the Selldone Storefront SDK, you're choosing a
 
 ### Setup
 
-`
-StorefrontSDK.Setup(); // Set up the Shop SDK.`
+```
+StorefrontSDK.Setup(); // Set up the Shop SDK.```
 
 
 ### Fetsh products
 
-`
+```
 window.$storefront.products
         .optimize(600)
         .fetchProducts(dir, more ? this.products.length : 0, limit, {
@@ -55,6 +55,7 @@ window.$storefront.products
 
           this.busy_fetch = false;
           // always executed
-        });`
+        });
+```
 
 
