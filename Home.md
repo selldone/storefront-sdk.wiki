@@ -8,8 +8,8 @@ By leveraging the capabilities of the Selldone Storefront SDK, you're choosing a
 
 ### Setup
 
-`// ━━━ Storefront SDK (xapi) ━━━`
-`StorefrontSDK.Setup(); // Set up the Shop SDK.`
+`// ━━━ Storefront SDK (xapi) ━━━
+StorefrontSDK.Setup(); // Set up the Shop SDK.`
 
 
 ### Fetsh products
