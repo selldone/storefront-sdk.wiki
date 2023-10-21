@@ -8,13 +8,15 @@ By leveraging the capabilities of the Selldone Storefront SDK, you're choosing a
 
 ### Setup
 
-`// ━━━ Storefront SDK (xapi) ━━━
+`
+// ━━━ Storefront SDK (xapi) ━━━
 StorefrontSDK.Setup(); // Set up the Shop SDK.`
 
 
 ### Fetsh products
 
-`window.$storefront.products
+`
+window.$storefront.products
         .optimize(600)
         .fetchProducts(dir, more ? this.products.length : 0, limit, {
           categories_count: categories_count,
