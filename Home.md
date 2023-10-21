@@ -15,7 +15,7 @@ StorefrontSDK.Setup(); // Set up the Shop SDK.`
 ### Fetsh products
 Fetch list of products.
 
-`window.$storefront.products
+`   window.$storefront.products
         .optimize(600)
         .fetchProducts(dir, more ? this.products.length : 0, limit, {
           categories_count: categories_count,
