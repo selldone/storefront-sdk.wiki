@@ -17,6 +17,30 @@ StorefrontSDK.Setup(); // Set up the Shop SDK.
 Fetch the list of products.
 
 ```
+
+    const handleSuccessResponse = ({ products, total, folders, parent }) => {
+        this.products_count = total;
+
+        if (more) {
+          products.forEach((product) => {
+            this.AddOrUpdateItemByID(this.products, product);
+          });
+        } else {
+          this.products = products;
+          this.folders = folders;
+          this.folder_page = 1; // Reset to first page!
+
+          if (with_parent) {
+            this.parent_folders = parent;
+            if (parent) {
+              this.$emit("update:title", parent.title); // Set Page Title!
+            }
+          }
+        }
+      };
+
+
+
       window.$storefront.products
         .optimize(600)
         .fetchProducts(dir, more ? this.products.length : 0, limit, {
@@ -51,8 +75,6 @@ Fetch the list of products.
         })
 
         .finally(() => {
-          this.prevent_refetch = false;
-
           this.busy_fetch = false;
           // always executed
         });
