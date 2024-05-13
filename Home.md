@@ -6,9 +6,27 @@ In this repository, you'll find comprehensive resources that guide you through t
 
 By leveraging the capabilities of the Selldone Storefront SDK, you're choosing an innovative, scalable, and secure approach to ecommerce development. Dive into our guides, explore code samples, share your insights, and join our community in redefining online commerce solutions.
 
+### Incorporate Meta Tags in Head
+```
+<!-- 🏬 Specify the shop's name -->
+<meta name="shop-name" content="toysworld">
+
+<!-- 🎗 Set the app's prefix address, for example: /my-shop-path -->
+<meta name="shop-prefix-address" content="">
+
+<!-- 📰 Define a custom homepage for the shop -->
+<meta name="custom-home" content="shop">
+```
+
 ### Setup
 
 ```
+// ━━━ Selldone Core (gapi,...) ━━━
+import { SelldoneCore } from "@selldone/core-js";
+SelldoneCore.Setup();
+
+// ━━━ Storefront SDK (xapi) ━━━
+import {StorefrontSDK} from "@selldone/sdk-storefront";
 StorefrontSDK.Setup(); // Set up the Shop SDK.
 ```
 
@@ -18,64 +36,72 @@ Fetch the list of products.
 
 ```
 
-    const handleSuccessResponse = ({ products, total, folders, parent }) => {
-        this.products_count = total;
+/**
+ * Handles the success response from the storefront API fetch call.
+ * Updates the internal state with the new data fetched.
+ * 
+ * @param {Object} response - The response object from the API.
+ * @param {Array} response.products - Array of product objects.
+ * @param {number} response.total - Total number of products.
+ * @param {Array} response.folders - Array of folder objects.
+ * @param {Object} response.parent - The parent category object.
+ */
+const handleSuccessResponse = ({ products, total, folders, parent }) => {
+  this.products_count = total;
+  this.products = products;
+  this.folders = folders;
+};
 
-        if (more) {
-          products.forEach((product) => {
-            this.AddOrUpdateItemByID(this.products, product);
-          });
-        } else {
-          this.products = products;
-          this.folders = folders;
-          this.folder_page = 1; // Reset to first page!
-
-          if (with_parent) {
-            this.parent_folders = parent;
-            if (parent) {
-              this.$emit("update:title", parent.title); // Set Page Title!
-            }
-          }
-        }
-      };
-
-
-
-      window.$storefront.products
-        .optimize(600)
-        .fetchProducts(dir, more ? this.products.length : 0, limit, {
-          categories_count: categories_count,
-          with_parent: with_parent,
-          with_page: true, // Only return page if with_parent be true! It return linked custom page of current category (parent).
-          sort: sort,
-          available: available,
-          search: search,
-          search_type: search_type,
-
-          dirs: dirs,
-
-          filter: filter, //filter
-
-          products_only: products_only, // Only products if load more!
-          categories_only: categories_only,
-
-          with_total: true,
-
-          bounds: bounds, // Location constraints
-
-          tags: tags, //Filter by tags
-          vendor_id: vendor_id, // Show only for this vendor!
-
-          surrounded: surrounded, // true:Show only selected categories. false: Show items inside selected categories.
-        })
-        .cache(handleSuccessResponse)
-        .then(handleSuccessResponse)
-        .catch((error) => {
-          this.showLaravelError(error);
-        })
-
-        .finally(() => {
-          this.busy_fetch = false;
-          // always executed
-        });
+/**
+ * Initiates a fetch operation for products with various filtering and sorting options.
+ * 
+ * @param {string} dir - Category ID from which to fetch products.
+ * @param {boolean} offset - Flag to determine if more products should be loaded.
+ * @param {number} limit - Maximum number of products to fetch.
+ * @param {Object} options - Options for fetching products.
+ * @param {number} options.categories_count - Number of categories to fetch.
+ * @param {boolean} options.with_parent - Include the parent category in the response.
+ * @param {boolean} options.with_page - Include linked custom page of the current category.
+ * @param {string|null} options.sort - Sorting criteria for the products.
+ * @param {boolean} options.available - Whether to only include available items.
+ * @param {string|null} options.search - Search term to filter products.
+ * @param {string|null} options.search_type - Type of search filtering.
+ * @param {Array|null} options.dirs - Array of category IDs to filter the items.
+ * @param {Object|null} options.filter - Additional filters.
+ * @param {boolean} options.products_only - Return only products.
+ * @param {boolean} options.categories_only - Return only categories.
+ * @param {boolean} options.with_total - Include the total count of products.
+ * @param {Object|null} options.bounds - Geographic constraints for product search.
+ * @param {Array|null} options.tags - Filter by product tags.
+ * @param {number|null} options.vendor_id - Filter products by vendor ID.
+ * @param {boolean} options.surrounded - Determines the inclusion of selected categories.
+ */
+window.$storefront.products
+  .optimize(600) // Cache products for 600 seconds
+  .fetchProducts(null, 0, 10, {
+    categories_count: 10,
+    with_parent: true,
+    with_page: true,
+    sort: null,
+    available: false,
+    search: null,
+    search_type: null,
+    dirs: null,
+    filter: null,
+    products_only: false,
+    categories_only: false,
+    with_total: true,
+    bounds: null,
+    tags: null,
+    vendor_id: null,
+    surrounded: false,
+  })
+  .cache(handleSuccessResponse)
+  .then(handleSuccessResponse)
+  .catch((error) => {
+    // log error
+  })
+  .finally(() => {
+    // ...
+  });
 ```
