@@ -1,13 +1,23 @@
-# Welcome to the Selldone Storefront SDK Home Wiki!
+# Selldone Storefront SDK
 
-Thank you for visiting the official GitHub Wiki of **Selldone Storefront SDK**, your premier solution for creating intuitive, powerful, and seamless ecommerce storefronts. Our SDK is designed to empower developers, whether you are building a simple online shop for a small business or crafting a multifaceted ecommerce platform for large enterprises.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/selldone/storefront-sdk/main/_docs/images/banner-storefront-sdk.jpg" alt="Selldone Storefront SDK — build any shopping experience on top of a Selldone shop" width="100%">
+</p>
 
-In this repository, you'll find comprehensive resources that guide you through the integration of the Selldone Storefront SDK into your application. We cover everything from basic setup and configuration to advanced customization, ensuring that you have all the tools necessary to create an engaging and functional shopping experience.
+Welcome to the official wiki of the **Selldone® Storefront SDK** (`@selldone/sdk-storefront`). The SDK is a TypeScript client for the Selldone storefront API (XAPI). It lets you build a complete, custom shop front end in Vue, React, Svelte, plain HTML or any other stack, while products, orders, payments, inventory and customers are handled by **Selldone Business OS**. Whether you are building a simple online shop for a small business or a multi-vendor platform, this wiki takes you from setup to checkout.
 
-By leveraging the capabilities of the Selldone Storefront SDK, you're choosing an innovative, scalable, and secure approach to ecommerce development. Dive into our guides, explore code samples, share your insights, and join our community in redefining online commerce solutions.
+## Start here
 
-### Incorporate Meta Tags in Head
-```
+- New to the SDK? Follow [Getting Started](Getting-Started) and have a product list on screen in a few minutes.
+- Deploying a plain HTML page or a Page Builder section? Read [Setup and Meta Tags](Setup-and-Meta-Tags) and [Page Builder Snippets](Page-Builder-Snippets).
+- Need a specific call? Jump to the [API Reference](API-Reference).
+- Stuck? Check the [FAQ](FAQ).
+
+## Quick look
+
+Add the shop meta tags to `<head>`:
+
+```html
 <!-- 🏬 Specify the shop's name -->
 <meta name="shop-name" content="toysworld">
 
@@ -18,32 +28,28 @@ By leveraging the capabilities of the Selldone Storefront SDK, you're choosing a
 <meta name="custom-home" content="shop">
 ```
 
-### Setup
+Set up Selldone Core and the Storefront SDK:
 
-```
+```javascript
 // ━━━ Selldone Core (gapi,...) ━━━
 import { SelldoneCore } from "@selldone/core-js";
 SelldoneCore.Setup();
 
 // ━━━ Storefront SDK (xapi) ━━━
-import {StorefrontSDK} from "@selldone/sdk-storefront";
+import { StorefrontSDK } from "@selldone/sdk-storefront";
 StorefrontSDK.Setup(); // Set up the Shop SDK.
 ```
 
+Fetch products, with a 10-minute cache:
 
-### Fetsh products
-Fetch the list of products.
-
-```
-
+```javascript
 /**
  * Handles the success response from the storefront API fetch call.
- * Updates the internal state with the new data fetched.
- * 
+ *
  * @param {Object} response - The response object from the API.
  * @param {Array} response.products - Array of product objects.
  * @param {number} response.total - Total number of products.
- * @param {Array} response.folders - Array of folder objects.
+ * @param {Array} response.folders - Array of folder (category) objects.
  * @param {Object} response.parent - The parent category object.
  */
 const handleSuccessResponse = ({ products, total, folders, parent }) => {
@@ -52,33 +58,9 @@ const handleSuccessResponse = ({ products, total, folders, parent }) => {
   this.folders = folders;
 };
 
-/**
- * Initiates a fetch operation for products with various filtering and sorting options.
- * 
- * @param {string} dir - Category ID from which to fetch products.
- * @param {boolean} offset - Flag to determine if more products should be loaded.
- * @param {number} limit - Maximum number of products to fetch.
- * @param {Object} options - Options for fetching products.
- * @param {number} options.categories_count - Number of categories to fetch.
- * @param {boolean} options.with_parent - Include the parent category in the response.
- * @param {boolean} options.with_page - Include linked custom page of the current category.
- * @param {string|null} options.sort - Sorting criteria for the products.
- * @param {boolean} options.available - Whether to only include available items.
- * @param {string|null} options.search - Search term to filter products.
- * @param {string|null} options.search_type - Type of search filtering.
- * @param {Array|null} options.dirs - Array of category IDs to filter the items.
- * @param {Object|null} options.filter - Additional filters.
- * @param {boolean} options.products_only - Return only products.
- * @param {boolean} options.categories_only - Return only categories.
- * @param {boolean} options.with_total - Include the total count of products.
- * @param {Object|null} options.bounds - Geographic constraints for product search.
- * @param {Array|null} options.tags - Filter by product tags.
- * @param {number|null} options.vendor_id - Filter products by vendor ID.
- * @param {boolean} options.surrounded - Determines the inclusion of selected categories.
- */
 window.$storefront.products
   .optimize(600) // Cache products for 600 seconds
-  .fetchProducts(null, 0, 10, {
+  .list(null, 0, 10, {
     categories_count: 10,
     with_parent: true,
     with_page: true,
@@ -105,3 +87,54 @@ window.$storefront.products
     // ...
   });
 ```
+
+> [!NOTE]
+> Earlier versions of this page used `fetchProducts(...)`. It still works, but it is a deprecated alias of `list(...)`. Use `list()` in new code. All options are explained in [Products](Products).
+
+## Page map
+
+| Page | What you'll learn |
+|---|---|
+| [Getting Started](Getting-Started) | Prerequisites, install, meta tags and a first working product list. |
+| [Setup and Meta Tags](Setup-and-Meta-Tags) | npm vs CDN, every meta tag, `Setup()` options, what `window.$storefront` contains, request headers. |
+| [Authentication](Authentication) | Email OTP and SMS OTP login, registration, account selection, storing the token, logout. |
+| [Products](Products) | Listing, search, filters and sorting; product details; ratings; subscription content; caching. |
+| [Basket and Checkout](Basket-and-Checkout) | Add and remove basket items, bills, guest baskets and the checkout endpoints. |
+| [Customer Account](Customer-Account) | Current user, shop bootstrap, currency, exchange rates, language packs, local database. |
+| [Coupons, Offers, Cashback and Lottery](Coupons-Offers-Cashback-Lottery) | Incentive APIs and saved coupon codes. |
+| [API Reference](API-Reference) | Every namespace and method, with signatures and endpoints. |
+| [Page Builder Snippets](Page-Builder-Snippets) | Use the SDK inside a Page Builder Raw HTML section. |
+| [SaaS Hosting Strategies](SaaS-Hosting-Strategies) | Two business models for selling a web app built on Selldone. |
+| [FAQ](FAQ) | Common questions and troubleshooting. |
+
+## What you can build
+
+- A fully custom storefront (a Selldone *Layout*) in the framework of your choice.
+- Product widgets on a static HTML page, using the CDN bundle and the meta tags.
+- Dynamic sections in the Selldone [Page Builder](https://github.com/selldone/pagebuilder).
+- Vertical SaaS products on top of Selldone shops (see [SaaS Hosting Strategies](SaaS-Hosting-Strategies)).
+
+## Where it fits
+
+The Storefront SDK is the customer-facing data layer of Selldone. It builds on [Selldone Core](https://github.com/selldone/core/wiki) and powers the official [Storefront](https://github.com/selldone/storefront/wiki), the [Storefront Playground](https://github.com/selldone/storefront-playground) starter, [Components](https://github.com/selldone/components) and the [Page Builder](https://github.com/selldone/pagebuilder). Admin tools use the [Backoffice SDK](https://github.com/selldone/backoffice-sdk/wiki) instead.
+
+<p align="center">
+  <a href="https://github.com/selldone#ecosystem"><img src="https://raw.githubusercontent.com/selldone/.github/main/profile/assets/selldone-ecosystem.jpg" alt="Selldone open-source ecosystem" width="100%"></a>
+</p>
+
+## Related projects
+
+- [storefront](https://github.com/selldone/storefront) — Production-ready Vue 3 + Vite storefront built on this SDK ([wiki](https://github.com/selldone/storefront/wiki)).
+- [storefront-playground](https://github.com/selldone/storefront-playground) — Minimal Storefront SDK starter.
+- [core](https://github.com/selldone/core) — Shared models, types, enums and helpers ([wiki](https://github.com/selldone/core/wiki)).
+- [components](https://github.com/selldone/components) — Pre-built Vue 3 commerce components.
+- [community-sdk](https://github.com/selldone/community-sdk) — Community (posts, topics) API client.
+- [backoffice-sdk](https://github.com/selldone/backoffice-sdk) — Admin API client ([wiki](https://github.com/selldone/backoffice-sdk/wiki)).
+- [vendor-sdk](https://github.com/selldone/vendor-sdk) — Marketplace vendor panel API client.
+- [cli](https://github.com/selldone/cli) — Build, zip and deploy a Layout to Selldone.
+
+## Next steps
+
+- [Getting Started](Getting-Started)
+- [Products](Products)
+- [Repository on GitHub](https://github.com/selldone/storefront-sdk)
